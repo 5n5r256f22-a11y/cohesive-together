@@ -2,6 +2,7 @@ const LONDON_LATITUDE = 51.5072;
 const LONDON_LONGITUDE = -0.1276;
 const SUNRISE_ZENITH = 90.833;
 const themeToggle = document.querySelector("#theme-toggle");
+const exitButton = document.querySelector("#exit-button");
 const startScreen = document.querySelector("#start-screen");
 const casualModeButton = document.querySelector("#casual-mode");
 const hardModeButton = document.querySelector("#hard-mode");
@@ -770,6 +771,22 @@ function continueIntoGame() {
 casualModeButton.addEventListener("click", () => showModeInstructions("casual"));
 hardModeButton.addEventListener("click", () => showModeInstructions("hard"));
 continueGameButton.addEventListener("click", continueIntoGame);
+
+function returnToBusScene() {
+  if (window.parent === window) return false;
+  window.parent.location.assign(new URL("../index.html#bus-scene", window.location.href).href);
+  return true;
+}
+
+exitButton.addEventListener("click", (event) => {
+  if (returnToBusScene()) event.preventDefault();
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && returnToBusScene()) {
+    event.preventDefault();
+  }
+});
 
 themeToggle.addEventListener("click", () => {
   manualNightMode = !document.body.classList.contains("night");

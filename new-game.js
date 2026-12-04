@@ -28,6 +28,7 @@ const scorePanel = document.querySelector("#scorePanel");
 const berryLayer = document.querySelector("#treeBerries");
 const berryTrailLayer = document.querySelector("#berryTrailLayer");
 const gameBackground = document.querySelector("#gameBackground");
+const themeToggle = document.querySelector("#berryThemeToggle");
 const exitButton = document.querySelector("#exitGame");
 
 if (
@@ -47,15 +48,29 @@ if (
   !berryLayer ||
   !berryTrailLayer ||
   !gameBackground ||
+  !themeToggle ||
   !exitButton
 ) {
   throw new Error("The berry game is missing required elements.");
 }
 
 const localHour = new Date().getHours();
-gameBackground.src = localHour >= 8 && localHour < 18
-  ? "images/route-c-scene.jpg"
-  : "images/route-c-scene-night.jpg";
+let isDaytime = localHour >= 8 && localHour < 18;
+
+function updateBerryBackground() {
+  const imagePath = isDaytime
+    ? "images/route-c-scene.jpg"
+    : "images/route-c-scene-night.jpg";
+  gameBackground.src = imagePath;
+  themeToggle.setAttribute("aria-pressed", String(isDaytime));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDaytime ? "Switch to nighttime scene" : "Switch to daytime scene"
+  );
+  themeToggle.setAttribute("title", isDaytime ? "Daytime" : "Nighttime");
+}
+
+updateBerryBackground();
 
 const player = { lastEndpoint: 0, lastBerryAt: 0 };
 let berryLandmarker = null;
@@ -439,6 +454,11 @@ async function prepareAndStartGame() {
 
 startButton.addEventListener("click", () => {
   void prepareAndStartGame();
+});
+
+themeToggle.addEventListener("click", () => {
+  isDaytime = !isDaytime;
+  updateBerryBackground();
 });
 
 exitButton.addEventListener("click", () => {

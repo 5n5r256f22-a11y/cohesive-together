@@ -80,7 +80,7 @@
     .fish-caught {
       position: fixed;
       top: 28px;
-      right: 28px;
+      left: 28px;
       z-index: 4;
       display: flex;
       align-items: center;
@@ -236,53 +236,35 @@
 
     .home-link {
       position: fixed;
-      top: 0.75rem;
-      right: 0.75rem;
+      top: clamp(1rem, 3vw, 2rem);
+      right: clamp(1rem, 3vw, 2rem);
       z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 3.75rem;
-      padding: 0.25rem;
-      border: 1px solid #add8e6;
-      border-radius: 0.5rem;
-      background: rgba(89, 86, 113, 0.94);
-      color: #fff;
+      display: grid;
+      width: clamp(3.8115rem, 8.712vw, 6.534rem);
+      aspect-ratio: 280 / 90;
+      padding: 0;
+      border: 0;
+      place-items: center;
+      background: transparent url("../images/oil-pastel-button.svg") center / 100% 100% no-repeat;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 160ms ease;
-    }
-
-    .home-link img {
-      display: block;
-      width: 3.25rem;
-      height: 3.25rem;
-      object-fit: contain;
-      transition: transform 160ms ease;
+      transition: filter 160ms ease, transform 160ms ease;
     }
 
     .home-link .exit-label {
-      max-height: 0;
-      overflow: hidden;
-      font: 600 0.85rem/1.2 "JinJay", sans-serif;
-      opacity: 0;
-      transition: max-height 160ms ease, opacity 160ms ease;
+      color: #D93627;
+      font: 600 clamp(0.8rem, 1vw, 0.95rem)/1 "JinJay", sans-serif;
     }
 
-    .home-link:hover .exit-label,
-    .home-link:focus-visible .exit-label {
-      max-height: 1.2rem;
-      opacity: 1;
-    }
-
-    .home-link:hover img,
-    .home-link:focus-visible img {
-      transform: scale(1.08);
+    .home-link:hover,
+    .home-link:focus-visible {
+      filter: brightness(1.08);
+      transform: scale(1.05);
     }
 
     .home-link:focus-visible {
-      outline: 3px solid #ffd700;
-      outline-offset: 3px;
+      outline: 2px solid #fff;
+      outline-offset: 4px;
     }
 
     @keyframes border-boil {
@@ -681,9 +663,8 @@
   </style>
 </head>
 <body>
-  <a class="home-link" href="../index.html" aria-label="Exit to game selection" title="Exit">
-    <img src="../bus-game/tfl.png" alt="">
-    <span class="exit-label" aria-hidden="true">Exit</span>
+  <a class="home-link" href="../index.html#bus-scene" aria-label="Exit to the bus scene" title="Exit">
+    <span class="exit-label">Exit</span>
   </a>
   <canvas></canvas>
   <img class="key key-left" src="new s.png" alt="S key">
@@ -733,6 +714,22 @@
     <source src="fish-crowd.wav" type="audio/wav">
   </audio>
   <script>
+    function returnToBusScene() {
+      if (window.parent === window) return false;
+      window.parent.location.assign(new URL("../index.html#bus-scene", window.location.href).href);
+      return true;
+    }
+
+    document.querySelector(".home-link").addEventListener("click", event => {
+      if (returnToBusScene()) event.preventDefault();
+    });
+
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape" && returnToBusScene()) {
+        event.preventDefault();
+      }
+    });
+
     const sKeyImage = document.querySelector(".key-left");
     const fKeyImage = document.querySelector(".key-right");
     const fisherImage = document.querySelector(".fisher");

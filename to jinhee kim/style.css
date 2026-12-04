@@ -7,7 +7,7 @@ body {
 
 @font-face {
   font-family: "JinJay";
-  src: url("../my%20game/JinJay-Regular.otf") format("opentype");
+  src: url("JinJay-Regular.otf") format("opentype");
   font-style: normal;
   font-weight: normal;
   font-display: swap;
@@ -101,15 +101,15 @@ main {
 
 .theme-toggle {
   position: fixed;
-  top: 1rem;
-  left: 1rem;
+  top: clamp(1rem, 3vw, 2rem);
+  left: clamp(1rem, 3vw, 2rem);
   z-index: 4;
   display: grid;
-  width: 3rem;
-  height: 3rem;
-  padding: 0.65rem;
+  width: clamp(1.875rem, 4.25vw, 2.75rem);
+  aspect-ratio: 1;
+  padding: 0;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #fff;
   border-radius: 50%;
   background: rgba(32, 32, 48, 0.8);
   color: #ffd75e;
@@ -117,8 +117,8 @@ main {
 }
 
 .theme-toggle svg {
-  width: 100%;
-  height: 100%;
+  width: 58%;
+  height: 58%;
   fill: currentColor;
 }
 
@@ -136,53 +136,30 @@ main {
 
 .exit-button {
   position: fixed;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
   z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 3.75rem;
-  padding: 0.25rem;
-  border: 1px solid #DCE7C8;
-  border-radius: 0.5rem;
-  background: rgba(96, 117, 62, 0.92);
-  color: #FFF9E6;
+  display: grid;
+  width: clamp(3.8115rem, 8.712vw, 6.534rem);
+  aspect-ratio: 280 / 90;
+  padding: 0;
+  border: 0;
+  place-items: center;
+  background: transparent url("../images/oil-pastel-button.svg") center / 100% 100% no-repeat;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease;
-}
-
-body.night .exit-button {
-  border-color: #E5A070;
-  background: rgba(43, 27, 75, 0.92);
-}
-
-.exit-button img {
-  display: block;
-  width: 3.25rem;
-  height: 3.25rem;
-  object-fit: contain;
-  transition: transform 160ms ease;
+  transition: filter 160ms ease, transform 160ms ease;
 }
 
 .exit-label {
-  max-height: 0;
-  overflow: hidden;
-  font: 600 0.85rem/1.2 "JinJay", serif;
-  opacity: 0;
-  transition: max-height 160ms ease, opacity 160ms ease;
+  color: #D93627;
+  font: 600 clamp(0.8rem, 1vw, 0.95rem)/1 "JinJay", serif;
 }
 
-.exit-button:hover .exit-label,
-.exit-button:focus-visible .exit-label {
-  max-height: 1.2rem;
-  opacity: 1;
-}
-
-.exit-button:hover img,
-.exit-button:focus-visible img {
-  transform: scale(1.08);
+.exit-button:hover,
+.exit-button:focus-visible {
+  filter: brightness(1.08);
+  transform: scale(1.05);
 }
 
 .exit-button:focus-visible {

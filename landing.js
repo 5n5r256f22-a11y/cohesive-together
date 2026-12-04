@@ -8,8 +8,12 @@ const busMarkButton = document.querySelector("#busMarkButton");
 const routePage = document.querySelector("#routePage");
 const routePageBack = document.querySelector("#routePageBack");
 const routeStationA = document.querySelector("#routeStationA");
+const routeStationB = document.querySelector("#routeStationB");
 const routeStationC = document.querySelector("#routeStationC");
+const routeStationD = document.querySelector("#routeStationD");
 const routeStationF = document.querySelector("#routeStationF");
+const routeGamePage = document.querySelector("#routeGamePage");
+const routeGameFrame = document.querySelector("#routeGameFrame");
 const routeSceneC = document.querySelector("#routeSceneC");
 const routeSceneArtwork = document.querySelector(".route-scene-artwork");
 const routeSceneThemeToggle = document.querySelector("#routeSceneThemeToggle");
@@ -37,6 +41,8 @@ const MAX_CURSOR_TRAILS = 180;
 const HAND_LOSS_GRACE_MS = 100;
 const CAMERA_PERMISSION_STATUS = "Connecting to the camera. Please allow access.";
 const ROUTE_C_GAME_START_DELAY = 3000;
+const FISH_GAME_URL = "to%20jinhee%20kim/index%20(2).html?v=4";
+const BUS_WORD_GAME_URL = "to%20jinhee%20kim/index.html?v=4";
 const ROUTE_SCENE_F_FRAMES = [
   "images/bus-window-frame-1.jpg",
   "images/bus-window-frame-2.jpg",
@@ -55,8 +61,12 @@ if (
   !routePage ||
   !routePageBack ||
   !routeStationA ||
+  !routeStationB ||
   !routeStationC ||
+  !routeStationD ||
   !routeStationF ||
+  !routeGamePage ||
+  !routeGameFrame ||
   !routeSceneC ||
   !routeSceneArtwork ||
   !routeSceneThemeToggle ||
@@ -83,6 +93,7 @@ if (
 let routeCGameStartTimeout = null;
 let routeSceneFFrameIndex = 0;
 let routeSceneFFrameInterval = null;
+let activeRouteGameStation = null;
 let busSceneDaytimeOverride = null;
 let routeSceneDaytimeOverride = null;
 
@@ -96,6 +107,45 @@ function closeRoutePage() {
   routePage.hidden = true;
   artwork.hidden = false;
   busMarkButton.focus();
+}
+
+function openRouteGame(station, gameUrl, gameTitle) {
+  activeRouteGameStation = station;
+  routePage.hidden = true;
+  routeGameFrame.title = gameTitle;
+  routeGameFrame.src = gameUrl;
+  routeGamePage.hidden = false;
+  routeGameFrame.focus();
+}
+
+function closeRouteGame() {
+  if (routeGamePage.hidden) return;
+  routeGamePage.hidden = true;
+  routeGameFrame.src = "about:blank";
+  routePage.hidden = false;
+  activeRouteGameStation?.focus();
+  activeRouteGameStation = null;
+}
+
+function showBusScene() {
+  routeGamePage.hidden = true;
+  routeGameFrame.src = "about:blank";
+  activeRouteGameStation = null;
+  routeSceneC.hidden = true;
+  routeSceneF.hidden = true;
+  routePage.hidden = true;
+  artwork.hidden = false;
+  if (routeCGameStartTimeout !== null) {
+    window.clearTimeout(routeCGameStartTimeout);
+    routeCGameStartTimeout = null;
+  }
+  routeCGameStart.hidden = true;
+  if (routeSceneFFrameInterval !== null) {
+    window.clearInterval(routeSceneFFrameInterval);
+    routeSceneFFrameInterval = null;
+  }
+  document.body.classList.add("return-to-game-start");
+  startButton.focus();
 }
 
 function openRouteSceneC() {
@@ -154,6 +204,9 @@ function closeRouteSceneF() {
 }
 
 busMarkButton.addEventListener("click", () => {
+  if (window.location.hash === "#bus-scene") {
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+  }
   artwork.hidden = true;
   routePage.hidden = false;
   routePageBack.focus();
@@ -181,11 +234,31 @@ routeStationA.addEventListener("keydown", (event) => {
   }
 });
 
+routeStationB.addEventListener("click", () => {
+  openRouteGame(routeStationB, FISH_GAME_URL, "FiSh Game");
+});
+routeStationB.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openRouteGame(routeStationB, FISH_GAME_URL, "FiSh Game");
+  }
+});
+
 routeStationC.addEventListener("click", openRouteSceneC);
 routeStationC.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     openRouteSceneC();
+  }
+});
+
+routeStationD.addEventListener("click", () => {
+  openRouteGame(routeStationD, BUS_WORD_GAME_URL, "Passenger word-guessing game");
+});
+routeStationD.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openRouteGame(routeStationD, BUS_WORD_GAME_URL, "Passenger word-guessing game");
   }
 });
 
@@ -214,7 +287,30 @@ routeCGameStart.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", (event) => {
+  if (
+    !routePage.hidden &&
+    !event.repeat &&
+    !event.altKey &&
+    !event.ctrlKey &&
+    !event.metaKey
+  ) {
+    const key = event.key.toLowerCase();
+    if (key === "b") {
+      event.preventDefault();
+      openRouteGame(routeStationB, FISH_GAME_URL, "FiSh Game");
+      return;
+    }
+    if (key === "d") {
+      event.preventDefault();
+      openRouteGame(routeStationD, BUS_WORD_GAME_URL, "Passenger word-guessing game");
+      return;
+    }
+  }
   if (event.key !== "Escape") return;
+  if (!routeGamePage.hidden) {
+    closeRouteGame();
+    return;
+  }
   if (!routeSceneC.hidden) {
     closeRouteSceneC();
     return;
@@ -226,7 +322,13 @@ window.addEventListener("keydown", (event) => {
   closeRoutePage();
 });
 
-if (window.location.hash === "#route-c") {
+window.addEventListener("hashchange", () => {
+  if (window.location.hash === "#bus-scene") showBusScene();
+});
+
+if (window.location.hash === "#bus-scene") {
+  showBusScene();
+} else if (window.location.hash === "#route-c") {
   openRouteSceneC();
 }
 

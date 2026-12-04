@@ -113,10 +113,13 @@ body {
 .bus-mark-button {
   position: fixed;
   z-index: 4;
-  top: clamp(0.5rem, 2vw, 1.5rem);
+  top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2rem);
-  width: clamp(3.15rem, 7.2vw, 5.4rem);
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  width: clamp(3.8115rem, 8.712vw, 6.534rem);
   padding: 0;
   border: 0;
   background: transparent;
@@ -124,11 +127,19 @@ body {
   transition: transform 180ms ease, filter 180ms ease;
 }
 
-.bus-mark-button img {
+.bus-mark-button img,
+.route-scene-f-back img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 76%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
+}
+
+.map-button-label {
+  color: #fff;
+  font: 600 calc(clamp(0.7rem, 1vw, 0.875rem) * 1.21)/1.1 "Jin Jay", sans-serif;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 .bus-mark-button:hover,
@@ -158,6 +169,26 @@ body {
   padding: 5rem 1rem 1rem;
   background: #d8d1bd;
   cursor: var(--game-cursor);
+}
+
+.route-game-page[hidden] {
+  display: none;
+}
+
+.route-game-page {
+  position: fixed;
+  z-index: 7;
+  inset: 0;
+}
+
+.route-game-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
 }
 
 .route-page-back {
@@ -302,8 +333,12 @@ body {
   border-radius: 50%;
   background: #829864;
   color: #fff;
-  cursor: pointer;
-  transition: transform 180ms ease, filter 180ms ease;
+  cursor: var(--game-cursor);
+  transition: transform 180ms ease, filter 180ms ease, color 180ms ease;
+}
+
+.scene-theme-toggle[aria-pressed="false"] {
+  color: #ffd75e;
 }
 
 .scene-theme-toggle svg {
@@ -366,22 +401,18 @@ body {
 .route-scene-f-back {
   position: absolute;
   z-index: 2;
-  top: clamp(0.5rem, 2vw, 1.5rem);
+  top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2rem);
-  width: clamp(4.05rem, 8.1vw, 6.3rem);
-  aspect-ratio: 1190 / 768;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  width: clamp(3.8115rem, 8.712vw, 6.534rem);
   padding: 0;
   border: 0;
   background: transparent;
   cursor: var(--game-cursor);
   transition: transform 180ms ease, filter 180ms ease;
-}
-
-.route-scene-f-back img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .route-scene-f-back:hover,
@@ -507,6 +538,13 @@ body {
   background-color: transparent;
   filter: brightness(1.1);
   transform: translate(-50%, -50%) scale(2.475);
+}
+
+body.return-to-game-start .game-start {
+  animation: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .route-c-game-start[hidden] {
@@ -760,7 +798,7 @@ body {
 
 @media (max-width: 600px) {
   .bus-mark-button {
-    width: 3.15rem;
+    width: 3.8115rem;
   }
 
   .route-page {
